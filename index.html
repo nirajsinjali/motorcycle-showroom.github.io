@@ -1,41 +1,1693 @@
-Website created successfully
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Niraj Motorcycle - Your trusted motorcycle showroom in Butwal, Nepal.">
+<title>Niraj Motorcycle | Premium Bike Showroom</title>
 
-I've created a complete **Motorcycle Showroom Website** named **THROTTLE HOUSE** in a single `index.html` file.
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-**index.html**
+<!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-Single-file HTML + CSS + JavaScript + jQuery
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-3,180 lines
+<style>
 
-&#x20;Download website
+/* =====================================================
+   NIRAJ MOTORCYCLE SHOWROOM
+   MAIN WEBSITE STYLESHEET
+===================================================== */
 
-### **Website features**
+/* GLOBAL RESET */
 
-- Modern black and red motorcycle showroom theme.
-- Motorcycle names and product cards:
-  - Bullet 350
-  - NS 200
-  - Pulsar 150
-  - Shine 125
-  - NS 160
-  - Pulsar N160
-  - Shine 100
-- Motorcycle photographs and sample prices.
-- Search and category filters.
-- Motorcycle details popup.
-- Wishlist functionality.
-- Test ride booking form.
-- Customer reviews and FAQ.
-- Responsive mobile navigation.
-- Newsletter subscription demo.
-- Footer with showroom contact information.
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-### **How to run the website**
+html {
+    scroll-behavior: smooth;
+}
 
-1. Download `index.html`.
-2. Open the file using Visual Studio Code.
-3. Double-click `index.html` or open it in Google Chrome.
-4. Your motorcycle showroom website will appear.
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #101010;
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
 
-**Note:** Motorcycle prices and contact details are demonstration content. Replace them with verified business information before publishing.
+:root {
+    --primary: #e63946;
+    --secondary: #ffb703;
+    --dark: #101010;
+    --dark-light: #1b1b1b;
+    --grey: #888888;
+    --white: #ffffff;
+    --card: #202020;
+    --transition: all 0.3s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-title h2 span {
+    color: var(--primary);
+}
+
+.section-title p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: #b91c2a;
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.topbar {
+    background: #080808;
+    padding: 10px 0;
+    border-bottom: 1px solid #292929;
+}
+
+.topbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.topbar p {
+    color: #cccccc;
+    font-size: 12px;
+}
+
+.topbar i {
+    color: var(--primary);
+    margin-right: 6px;
+}
+
+/* =====================================================
+   HEADER AND NAVIGATION
+===================================================== */
+
+.header {
+    background: #151515;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.navbar {
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    color: #aaaaaa;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: white;
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+    linear-gradient(90deg,
+    rgba(0,0,0,0.95),
+    rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 80px 0;
+}
+
+.hero-label {
+    color: var(--secondary);
+    font-weight: 800;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: #dddddd;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: black;
+}
+
+/* =====================================================
+   FEATURES SECTION
+===================================================== */
+
+.features {
+    background: #181818;
+    padding: 35px 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.feature-item i {
+    font-size: 32px;
+    color: var(--primary);
+}
+
+.feature-item h4 {
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.feature-item p {
+    font-size: 11px;
+    color: #999999;
+}
+
+/* =====================================================
+   MOTORCYCLE CATALOGUE
+===================================================== */
+
+.motorcycle-section {
+    background: var(--dark);
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background: #252525;
+    border: 1px solid #444444;
+    color: white;
+    padding: 10px 22px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.motorcycle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.bike-card {
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #303030;
+    transition: var(--transition);
+}
+
+.bike-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(230,57,70,0.15);
+}
+
+.bike-image {
+    height: 230px;
+    background: #292929;
+    position: relative;
+    overflow: hidden;
+}
+
+.bike-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bike-card:hover .bike-image img {
+    transform: scale(1.08);
+}
+
+.bike-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary);
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 3px;
+}
+
+.bike-info {
+    padding: 22px;
+}
+
+.bike-info h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.bike-info p {
+    color: #aaaaaa;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.bike-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 18px;
+}
+
+.bike-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.bike-actions .btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+}
+
+.btn-dark {
+    background: #333333;
+}
+
+.btn-dark:hover {
+    background: #555555;
+}
+
+/* =====================================================
+   ABOUT SECTION
+===================================================== */
+
+.about-section {
+    background: #181818;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.about-content h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.about-content h2 span {
+    color: var(--primary);
+}
+
+.about-content p {
+    color: #bbbbbb;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.about-list {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.about-list li {
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.about-list i {
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+/* =====================================================
+   COUNTER SECTION
+===================================================== */
+
+.counter-section {
+    background: var(--primary);
+    padding: 55px 0;
+}
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 25px;
+}
+
+.counter-item h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+}
+
+.counter-item p {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   SERVICES SECTION
+===================================================== */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: #202020;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 7px;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-6px);
+}
+
+.service-card i {
+    font-size: 42px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: #aaaaaa;
+}
+
+/* =====================================================
+   TESTIMONIAL SECTION
+===================================================== */
+
+.testimonial-section {
+    background: #181818;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.testimonial-card {
+    background: #242424;
+    padding: 30px;
+    border-radius: 7px;
+}
+
+.testimonial-card .stars {
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+.testimonial-card p {
+    color: #cccccc;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.testimonial-card h4 {
+    font-size: 14px;
+}
+
+/* =====================================================
+   CONTACT SECTION
+===================================================== */
+
+.contact-section {
+    background: var(--dark);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info {
+    background: #202020;
+    padding: 35px;
+    border-radius: 7px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.contact-item i {
+    color: var(--primary);
+    font-size: 23px;
+    width: 30px;
+}
+
+.contact-item h4 {
+    margin-bottom: 5px;
+}
+
+.contact-item p {
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+.contact-form {
+    background: #202020;
+    padding: 35px;
+    border-radius: 7px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #111111;
+    border: 1px solid #393939;
+    color: white;
+    border-radius: 4px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.contact-form textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    background: #080808;
+    padding: 65px 0 20px;
+    border-top: 1px solid #333333;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 45px;
+}
+
+.footer-column h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-column p,
+.footer-column a {
+    color: #999999;
+    font-size: 12px;
+}
+
+.footer-column a {
+    display: block;
+    margin-bottom: 10px;
+    transition: var(--transition);
+}
+
+.footer-column a:hover {
+    color: var(--primary);
+    padding-left: 5px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #252525;
+    border-radius: 50%;
+    color: white;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+}
+
+.copyright {
+    border-top: 1px solid #292929;
+    padding-top: 20px;
+    text-align: center;
+    color: #777777;
+    font-size: 11px;
+}
+
+/* =====================================================
+   BACK TO TOP BUTTON
+===================================================== */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media(max-width: 1000px) {
+
+    .motorcycle-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: #151515;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .section-title h2 {
+        font-size: 32px;
+    }
+}
+
+@media(max-width: 500px) {
+
+    .motorcycle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar-content {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .bike-actions {
+        flex-direction: column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+    <div class="container topbar-content">
+
+        <div class="topbar-left">
+            <p>
+                <i class="fas fa-map-marker-alt"></i>
+                Butwal, Nepal
+            </p>
+
+            <p>
+                <i class="fas fa-clock"></i>
+                Sunday - Friday: 10 AM - 6 PM
+            </p>
+        </div>
+
+        <div class="topbar-right">
+            <p>
+                <i class="fas fa-phone"></i>
+                +977-9800000000
+            </p>
+
+            <p>
+                <i class="fas fa-envelope"></i>
+                info@nirajmotorcycle.com
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            NIRAJ <span>MOTORCYCLE</span>
+            <small>RIDE YOUR DREAM</small>
+        </a>
+
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#motorcycles">Motorcycles</a></li>
+
+            <li><a href="#about">About Us</a></li>
+
+            <li><a href="#services">Services</a></li>
+
+            <li><a href="#testimonials">Reviews</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                WELCOME TO NIRAJ MOTORCYCLE
+            </div>
+
+            <h1>
+                FIND YOUR
+                <span>PERFECT RIDE</span>
+            </h1>
+
+            <p>
+                Discover powerful motorcycles, stylish designs
+                and exciting riding experiences at Niraj Motorcycle.
+                Your dream bike is waiting for you.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#motorcycles" class="btn">
+                    Explore Motorcycles
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="container features-grid">
+
+        <div class="feature-item">
+
+            <i class="fas fa-motorcycle"></i>
+
+            <div>
+                <h4>Latest Models</h4>
+                <p>Explore popular motorcycles</p>
+            </div>
+
+        </div>
+
+        <div class="feature-item">
+
+            <i class="fas fa-tags"></i>
+
+            <div>
+                <h4>Competitive Prices</h4>
+                <p>Attractive showroom offers</p>
+            </div>
+
+        </div>
+
+        <div class="feature-item">
+
+            <i class="fas fa-tools"></i>
+
+            <div>
+                <h4>Expert Support</h4>
+                <p>Professional service assistance</p>
+            </div>
+
+        </div>
+
+        <div class="feature-item">
+
+            <i class="fas fa-handshake"></i>
+
+            <div>
+                <h4>Customer Care</h4>
+                <p>Reliable customer support</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MOTORCYCLE CATALOGUE -->
+
+<section class="section motorcycle-section" id="motorcycles">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>OUR <span>MOTORCYCLES</span></h2>
+
+            <p>
+                Choose your favourite motorcycle from our collection.
+            </p>
+
+        </div>
+
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-filter="all">
+                All Bikes
+            </button>
+
+            <button class="filter-btn" data-filter="bullet">
+                Bullet
+            </button>
+
+            <button class="filter-btn" data-filter="ns">
+                NS
+            </button>
+
+            <button class="filter-btn" data-filter="pulsar">
+                Pulsar
+            </button>
+
+            <button class="filter-btn" data-filter="shine">
+                Shine
+            </button>
+
+        </div>
+
+        <div class="motorcycle-grid">
+
+            <!-- BULLET -->
+
+            <div class="bike-card" data-category="bullet">
+
+                <div class="bike-image">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80"
+                    alt="Bullet motorcycle">
+
+                    <span class="bike-tag">POPULAR</span>
+
+                </div>
+
+                <div class="bike-info">
+
+                    <h3>Royal Enfield Bullet 350</h3>
+
+                    <p>
+                        Classic styling, strong road presence
+                        and comfortable riding experience.
+                    </p>
+
+                    <div class="bike-price">
+                        Rs. 5,50,000
+                    </div>
+
+                    <div class="bike-actions">
+
+                        <a href="#contact" class="btn">
+                            Enquire Now
+                        </a>
+
+                        <button class="btn btn-dark details-btn"
+                        data-bike="Royal Enfield Bullet 350">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- NS -->
+
+            <div class="bike-card" data-category="ns">
+
+                <div class="bike-image">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80"
+                    alt="NS motorcycle">
+
+                    <span class="bike-tag">SPORTS</span>
+
+                </div>
+
+                <div class="bike-info">
+
+                    <h3>Bajaj Pulsar NS 200</h3>
+
+                    <p>
+                        Sporty design, powerful performance
+                        and exciting riding character.
+                    </p>
+
+                    <div class="bike-price">
+                        Rs. 4,50,000
+                    </div>
+
+                    <div class="bike-actions">
+
+                        <a href="#contact" class="btn">
+                            Enquire Now
+                        </a>
+
+                        <button class="btn btn-dark details-btn"
+                        data-bike="Bajaj Pulsar NS 200">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PULSAR -->
+
+            <div class="bike-card" data-category="pulsar">
+
+                <div class="bike-image">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80"
+                    alt="Pulsar motorcycle">
+
+                    <span class="bike-tag">BEST SELLER</span>
+
+                </div>
+
+                <div class="bike-info">
+
+                    <h3>Bajaj Pulsar 150</h3>
+
+                    <p>
+                        A practical motorcycle with sporty styling
+                        and everyday usability.
+                    </p>
+
+                    <div class="bike-price">
+                        Rs. 3,25,000
+                    </div>
+
+                    <div class="bike-actions">
+
+                        <a href="#contact" class="btn">
+                            Enquire Now
+                        </a>
+
+                        <button class="btn btn-dark details-btn"
+                        data-bike="Bajaj Pulsar 150">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SHINE -->
+
+            <div class="bike-card" data-category="shine">
+
+                <div class="bike-image">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=900&q=80"
+                    alt="Honda Shine motorcycle">
+
+                    <span class="bike-tag">ECONOMICAL</span>
+
+                </div>
+
+                <div class="bike-info">
+
+                    <h3>Honda Shine 125</h3>
+
+                    <p>
+                        Comfortable commuter motorcycle
+                        suitable for everyday travel.
+                    </p>
+
+                    <div class="bike-price">
+                        Rs. 2,85,000
+                    </div>
+
+                    <div class="bike-actions">
+
+                        <a href="#contact" class="btn">
+                            Enquire Now
+                        </a>
+
+                        <button class="btn btn-dark details-btn"
+                        data-bike="Honda Shine 125">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="section about-section" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+
+            <img
+            src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=85"
+            alt="Motorcycle showroom">
+
+        </div>
+
+        <div class="about-content">
+
+            <h2>
+                ABOUT <span>NIRAJ MOTORCYCLE</span>
+            </h2>
+
+            <p>
+                Niraj Motorcycle is a motorcycle showroom concept
+                based in Butwal, Nepal. We aim to make motorcycle
+                selection simple and convenient for customers.
+            </p>
+
+            <p>
+                Explore different motorcycle models, compare
+                prices and send an enquiry to learn more about
+                your preferred bike.
+            </p>
+
+            <ul class="about-list">
+
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    Wide range of motorcycle models
+                </li>
+
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    Customer-focused service
+                </li>
+
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    Motorcycle enquiry assistance
+                </li>
+
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    Test ride enquiry facility
+                </li>
+
+            </ul>
+
+            <a href="#contact" class="btn">
+                Contact Our Showroom
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COUNTER SECTION -->
+
+<section class="counter-section">
+
+    <div class="container counter-grid">
+
+        <div class="counter-item">
+            <h3>4+</h3>
+            <p>Featured Models</p>
+        </div>
+
+        <div class="counter-item">
+            <h3>100%</h3>
+            <p>Customer Focus</p>
+        </div>
+
+        <div class="counter-item">
+            <h3>24/7</h3>
+            <p>Online Enquiry</p>
+        </div>
+
+        <div class="counter-item">
+            <h3>1</h3>
+            <p>Showroom Location</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES SECTION -->
+
+<section class="section" id="services">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>OUR <span>SERVICES</span></h2>
+
+            <p>
+                Assistance to help you choose and enjoy your motorcycle.
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+
+                <i class="fas fa-motorcycle"></i>
+
+                <h3>Motorcycle Sales</h3>
+
+                <p>
+                    Explore motorcycle models and enquire about
+                    availability and showroom prices.
+                </p>
+
+            </div>
+
+            <div class="service-card">
+
+                <i class="fas fa-calendar-check"></i>
+
+                <h3>Test Ride Enquiry</h3>
+
+                <p>
+                    Submit a test ride request for the motorcycle
+                    you are interested in.
+                </p>
+
+            </div>
+
+            <div class="service-card">
+
+                <i class="fas fa-headset"></i>
+
+                <h3>Customer Support</h3>
+
+                <p>
+                    Get assistance with motorcycle information
+                    and general showroom enquiries.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="section testimonial-section" id="testimonials">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>CUSTOMER <span>REVIEWS</span></h2>
+
+            <p>
+                Example testimonials for the showroom website.
+            </p>
+
+        </div>
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "The website makes it easy to explore
+                    different motorcycle models and compare options."
+                </p>
+
+                <h4>Customer Review 01</h4>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "A simple and attractive motorcycle showroom
+                    website with useful information."
+                </p>
+
+                <h4>Customer Review 02</h4>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "The enquiry section is convenient for
+                    asking about motorcycle models."
+                </p>
+
+                <h4>Customer Review 03</h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="section contact-section" id="contact">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>CONTACT <span>US</span></h2>
+
+            <p>
+                Contact Niraj Motorcycle for enquiries.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <div class="contact-item">
+
+                    <i class="fas fa-map-marker-alt"></i>
+
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>Butwal, Lumbini Province, Nepal</p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <i class="fas fa-phone"></i>
+
+                    <div>
+                        <h4>Phone Number</h4>
+                        <p>+977-9800000000</p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <i class="fas fa-envelope"></i>
+
+                    <div>
+                        <h4>Email Address</h4>
+                        <p>info@nirajmotorcycle.com</p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <i class="fas fa-clock"></i>
+
+                    <div>
+                        <h4>Opening Hours</h4>
+                        <p>Sunday - Friday: 10 AM - 6 PM</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <h3>Send Us an Enquiry</h3>
+
+                <br>
+
+                <input
+                type="text"
+                id="customerName"
+                placeholder="Your Full Name"
+                required>
+
+                <input
+                type="email"
+                id="customerEmail"
+                placeholder="Your Email Address"
+                required>
+
+                <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Your Phone Number"
+                required>
+
+                <select id="bikeChoice" required>
+
+                    <option value="">Select Motorcycle</option>
+
+                    <option value="Bullet">Bullet</option>
+
+                    <option value="NS">NS</option>
+
+                    <option value="Pulsar">Pulsar</option>
+
+                    <option value="Shine">Shine</option>
+
+                </select>
+
+                <textarea
+                id="customerMessage"
+                placeholder="Write your message..."
+                required></textarea>
+
+                <button type="submit" class="btn">
+                    Submit Enquiry
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+
+                <div class="logo">
+                    NIRAJ <span>MOTORCYCLE</span>
+                </div>
+
+                <br>
+
+                <p>
+                    Your motorcycle showroom website concept
+                    in Butwal, Nepal. Explore motorcycles,
+                    discover models and contact our showroom.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+
+                <a href="#motorcycles">Motorcycles</a>
+
+                <a href="#about">About Us</a>
+
+                <a href="#services">Services</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Motorcycles</h3>
+
+                <a href="#motorcycles">Bullet</a>
+
+                <a href="#motorcycles">NS</a>
+
+                <a href="#motorcycles">Pulsar</a>
+
+                <a href="#motorcycles">Shine</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>Butwal, Nepal</p>
+
+                <p>+977-9800000000</p>
+
+                <p>info@nirajmotorcycle.com</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                © 2026 Niraj Motorcycle.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<button class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- PART 1 ENDS HERE -->
